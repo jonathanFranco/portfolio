@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-03",
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

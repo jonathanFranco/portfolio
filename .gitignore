@@ -35,3 +35,6 @@ supabase/supabase/
 
 # deno (usado só para `deno check` nas edge functions)
 deno.lock
+
+# cloudflare
+.wrangler/
