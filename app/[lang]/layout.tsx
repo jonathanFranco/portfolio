@@ -9,6 +9,7 @@ import { Archivo, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import type React from "react";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { DEFAULT_SITE_URL } from "@/lib/site";
 import "../globals.css";
 
 const archivo = Archivo({
@@ -30,7 +31,9 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const SITE_URL = "https://jonfrancodev.vercel.app";
+const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL
+).replace(/\/+$/, "");
 
 const CRITICAL_CSS = [
   "html{background:#080a0f;color-scheme:dark}",
@@ -59,7 +62,7 @@ export function generateMetadata({ params }: LangParams): Metadata {
     authors: [{ name: "Jonathan Franco", url: SITE_URL }],
     keywords: meta.keywords,
     alternates: {
-      canonical: `/${lang}`,
+      canonical: `${SITE_URL}/${lang}`,
       languages: {
         [HTML_LANG.pt]: "/pt",
         [HTML_LANG.en]: "/en",
@@ -69,9 +72,26 @@ export function generateMetadata({ params }: LangParams): Metadata {
     openGraph: {
       title: meta.title,
       description: meta.description,
-      url: `/${lang}`,
+      url: `${SITE_URL}/${lang}`,
+      siteName: "Jonathan Franco",
       locale: lang === "pt" ? "pt_BR" : "en_US",
+      alternateLocale: lang === "pt" ? "en_US" : "pt_BR",
       type: "website",
+      images: [
+        {
+          url: `${SITE_URL}/og-${lang}.jpg`,
+          width: 1200,
+          height: 630,
+          alt: meta.title,
+          type: "image/jpeg",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: meta.title,
+      description: meta.description,
+      images: [`${SITE_URL}/og-${lang}.jpg`],
     },
   };
 }

@@ -5,6 +5,15 @@ import {
   LOCALES,
   type Locale,
 } from "../lib/i18n/config";
+import { DEFAULT_SITE_URL } from "../lib/site";
+
+declare class HTMLRewriter {
+  on(
+    selector: string,
+    handlers: { element(el: { getAttribute(n: string): string | null; setAttribute(n: string, v: string): void }): void }
+  ): HTMLRewriter;
+  transform(response: Response): Response;
+}
 
 interface Env {
   ASSETS: { fetch: (request: Request | string) => Promise<Response> };
@@ -32,6 +41,23 @@ function fromCookie(header: string | null): string | undefined {
   return undefined;
 }
 
+function withOrigin(response: Response, origin: string): Response {
+  const type = response.headers.get("content-type") ?? "";
+  if (!type.includes("text/html") || origin === DEFAULT_SITE_URL) return response;
+  const swap = (attr: string) => ({
+    element(el: { getAttribute(n: string): string | null; setAttribute(n: string, v: string): void }) {
+      const value = el.getAttribute(attr);
+      if (value?.startsWith(DEFAULT_SITE_URL)) {
+        el.setAttribute(attr, origin + value.slice(DEFAULT_SITE_URL.length));
+      }
+    },
+  });
+  return new HTMLRewriter()
+    .on("meta[content]", swap("content"))
+    .on("link[href]", swap("href"))
+    .transform(response);
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -53,7 +79,7 @@ export default {
     }
 
     const response = await env.ASSETS.fetch(request);
-    if (response.status !== 404) return response;
+    if (response.status !== 404) return withOrigin(response, url.origin);
 
     const notFound = await env.ASSETS.fetch(new URL("/404.html", url).toString());
     return new Response(notFound.body, { status: 404, headers: notFound.headers });
