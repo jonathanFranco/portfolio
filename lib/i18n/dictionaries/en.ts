@@ -28,7 +28,7 @@ const en: Dictionary = {
     label: "Loading the page",
     status: "stacking layers",
   },
-  available: "Available for new projects",
+  available: "Open to new opportunities",
   whatsappHello: "Hi Jonathan, I found you through your portfolio",
   backdrops: {
     about: "About",
@@ -91,7 +91,7 @@ const en: Dictionary = {
       { key: "focus", value: "design systems, accessibility, performance" },
       { key: "domains", value: "education · logistics · support · government" },
       { key: "based in", value: "Fortaleza, Brazil · remote" },
-      { key: "availability", value: "open to new projects" },
+      { key: "availability", value: "open to new opportunities" },
     ],
   },
   stacks: {
@@ -177,7 +177,7 @@ const en: Dictionary = {
   projects: {
     eyebrow: "Projects",
     title: "Live right now",
-    note: "Eight projects online. Open any of them.",
+    note: "Production projects and architecture studies. Open any of them.",
     open: (domain: string) => `Open ${domain}`,
     more: "See more projects on LinkedIn",
     items: {
@@ -223,18 +223,18 @@ const en: Dictionary = {
           "Picks something to watch from IMDb's Top 250, with optional filters by streaming service, genre and decade. Born from spending half an hour choosing and watching nothing.",
         tech: ["Next.js", "TypeScript", "Tailwind", "i18n PT/EN", "Vercel"],
       },
-      pirataflix: {
-        context: "Side project · Streaming",
+      zero800: {
+        context: "Architecture · Microfrontends",
         description:
-          "Movie and TV catalog with TMDB data, trailers, search, a randomizer and a favorites list. The same codebase runs in the browser and as an Android TV app.",
-        tech: ["Next.js", "React", "TypeScript", "Tailwind", "Firebase", "TMDB API"],
+          "Microfrontend architecture study: a React shell composing Vue and Svelte applications through Module Federation, a Turborepo monorepo and CI with GitHub Actions. The same scaling problem large products face, solved at a smaller scale.",
+        tech: ["React", "Vue", "Svelte", "Module Federation", "Turborepo", "GitHub Actions"],
       },
     },
   },
   services: {
     eyebrow: "Services",
-    title: "From first chat to a PDF quote",
-    note: "Every project starts with a document. Price, scope and timeline in writing before the first line of code.",
+    title: "How I work",
+    note: "Clear scope, phased delivery and code the next developer can read. Applies to product work, consulting or a project.",
     steps: [
       {
         title: "Conversation",
@@ -242,14 +242,14 @@ const en: Dictionary = {
           "You tell me the problem, who it's for and your deadline. I ask whatever is missing for the scope to hold up.",
       },
       {
-        title: "Category",
+        title: "Scope",
         description:
-          "I fit the request into one of the categories below. That defines deliverables, phases and price range.",
+          "I define deliverables, phases and what's left out, in writing, before the first line of code. No surprises later.",
       },
       {
-        title: "PDF quote",
+        title: "Architecture",
         description:
-          "You get a document with scope, deliverables, phases, timeline, price and what's left out. No surprises later.",
+          "Design system, component patterns and testing strategy defined up front, not patched in at the end.",
       },
       {
         title: "Execution",
@@ -259,7 +259,7 @@ const en: Dictionary = {
       {
         title: "Handoff",
         description:
-          "Code, deploy and a step-by-step guide to maintain it. Out-of-scope changes become a new PDF, never silent debt.",
+          "Code, deploy and a step-by-step guide to maintain it. Out-of-scope changes become an explicit conversation, never silent debt.",
       },
     ],
     catalog: {
