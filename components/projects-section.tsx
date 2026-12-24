@@ -59,10 +59,10 @@ const PROJECTS: Project[] = [
     demo: "https://boraassistir.vercel.app/pt",
   },
   {
-    id: "pirataflix",
-    title: "Pirataflix",
-    image: "/pirataflix.jpg",
-    demo: "https://pirataflix.netlify.app",
+    id: "zero800",
+    title: "Zero800",
+    image: "/zero800.svg",
+    demo: "https://github.com/jonathanFranco",
   },
 ];
 

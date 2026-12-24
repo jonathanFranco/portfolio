@@ -228,7 +228,7 @@ const pt = {
     label: "Carregando a página",
     status: "montando camadas",
   },
-  available: "Disponível para novos projetos",
+  available: "Disponível para novas oportunidades",
   whatsappHello: "Oi Jonathan, vim pelo seu portfólio",
   backdrops: {
     about: "Sobre",
@@ -291,7 +291,7 @@ const pt = {
       { key: "foco", value: "design system, acessibilidade, performance" },
       { key: "domínios", value: "educação · logística · suporte · governo" },
       { key: "base", value: "Fortaleza, Brasil · remoto" },
-      { key: "disponibilidade", value: "aberto a novos projetos" },
+      { key: "disponibilidade", value: "aberto a novas oportunidades" },
     ],
   },
   stacks: {
@@ -377,7 +377,7 @@ const pt = {
   projects: {
     eyebrow: "Projetos",
     title: "No ar agora",
-    note: "Oito projetos no ar. Abra qualquer um.",
+    note: "Projetos em produção e estudos de arquitetura. Abra qualquer um.",
     open: (domain: string) => `Abrir ${domain}`,
     more: "Ver mais projetos no LinkedIn",
     items: {
@@ -423,18 +423,18 @@ const pt = {
           "Sorteia o que assistir a partir do Top 250 do IMDb, com filtro opcional por streaming, gênero e década. Nasceu de gastar meia hora escolhendo e não assistir nada.",
         tech: ["Next.js", "TypeScript", "Tailwind", "i18n PT/EN", "Vercel"],
       },
-      pirataflix: {
-        context: "Projeto próprio · Streaming",
+      zero800: {
+        context: "Arquitetura · Microfrontends",
         description:
-          "Catálogo de filmes e séries com dados do TMDB, trailers, busca, sorteio e lista de favoritos. A mesma base roda no navegador e num app para Android TV.",
-        tech: ["Next.js", "React", "TypeScript", "Tailwind", "Firebase", "TMDB API"],
+          "Estudo de arquitetura de microfrontends: shell em React compondo aplicações em Vue e Svelte via Module Federation, monorepo com Turborepo e CI com GitHub Actions. O mesmo problema de escala que produtos grandes enfrentam, resolvido em escala menor.",
+        tech: ["React", "Vue", "Svelte", "Module Federation", "Turborepo", "GitHub Actions"],
       },
     },
   },
   services: {
     eyebrow: "Serviços",
-    title: "Da conversa ao PDF de orçamento",
-    note: "Todo projeto começa por um documento. Preço, escopo e prazo por escrito antes da primeira linha de código.",
+    title: "Como eu trabalho",
+    note: "Escopo claro, entregas em etapas e código que o próximo desenvolvedor consegue ler. Vale para produto, consultoria ou projeto.",
     steps: [
       {
         title: "Conversa",
@@ -442,14 +442,14 @@ const pt = {
           "Você me conta o problema, para quem é e o prazo que tem. Eu pergunto o que falta para o escopo ficar de pé.",
       },
       {
-        title: "Categoria",
+        title: "Escopo",
         description:
-          "Encaixo a demanda em uma das categorias abaixo. É ela que define entregáveis, etapas e faixa de preço.",
+          "Defino entregáveis, etapas e o que fica de fora, por escrito, antes da primeira linha de código. Sem surpresa depois.",
       },
       {
-        title: "PDF de orçamento",
+        title: "Arquitetura",
         description:
-          "Você recebe um documento com escopo, entregáveis, etapas, prazo, valor e o que fica de fora. Sem surpresa depois.",
+          "Design system, padrões de componente e estratégia de testes definidos no início, não remendados no fim.",
       },
       {
         title: "Execução",
@@ -459,7 +459,7 @@ const pt = {
       {
         title: "Entrega",
         description:
-          "Código, deploy e um passo a passo de como manter. Mudança fora do escopo vira um novo PDF, nunca um débito silencioso.",
+          "Código, deploy e um passo a passo de como manter. Mudança fora do escopo vira conversa explícita, nunca um débito silencioso.",
       },
     ],
     catalog: {
