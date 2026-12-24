@@ -61,8 +61,8 @@ const PROJECTS: Project[] = [
   {
     id: "zero800",
     title: "Zero800",
-    image: "/zero800.svg",
-    demo: "https://github.com/jonathanFranco",
+    image: "/zero800.jpg",
+    demo: "https://zero800.vercel.app",
   },
 ];
 
